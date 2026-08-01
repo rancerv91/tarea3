@@ -1,0 +1,39 @@
+@model IEnumerable<TaskItem>
+@{
+    ViewData["Title"] = "Mis tareas";
+}
+
+<h2>Mis tareas</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Nueva tarea</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Completada</th>
+            <th>Fecha</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model)
+        {
+            <tr>
+                <td>@task.Title</td>
+                <td>@task.Description</td>
+                <td>@(task.IsCompleted ? "Sí" : "No")</td>
+                <td>@task.CreatedAt.ToLocalTime().ToString("g")</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@task.Id">Editar</a>
+                    <form asp-action="Delete" asp-route-id="@task.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar esta tarea?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
