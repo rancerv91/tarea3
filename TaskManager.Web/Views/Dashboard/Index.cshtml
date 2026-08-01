@@ -1,0 +1,45 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Panel de resumen";
+}
+
+<h2>Panel de resumen</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total de tareas</h5>
+                <p class="card-text display-4">@Model.TotalTasks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Completadas</h5>
+                <p class="card-text display-4">@Model.CompletedTasks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Pendientes</h5>
+                <p class="card-text display-4">@Model.PendingTasks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Progreso</h5>
+                <p class="card-text display-4">@Model.CompletionRate.ToString("0")%</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a class="btn btn-primary" asp-controller="Tasks" asp-action="Index">Ver tareas</a>
+</div>
