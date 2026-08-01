@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using TaskManager.Web.Data;
+using TaskManager.Web.Models;
 
 namespace TaskManager.Web.Controllers;
 
@@ -24,15 +25,20 @@ public class AuthController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Login(string username, string password)
+    public async Task<IActionResult> Login(LoginViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
         var user = _context.Users
-            .FirstOrDefault(u => u.Username == username && u.Password == password);
+            .FirstOrDefault(u => u.Username == model.Username && u.Password == model.Password);
 
         if (user == null)
         {
             ViewBag.Error = "Usuario o contraseña incorrectos";
-            return View();
+            return View(model);
         }
 
         var claims = new List<Claim>
