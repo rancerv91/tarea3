@@ -11,4 +11,11 @@ public class TaskDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<TaskItem> Tasks => Set<TaskItem>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<User>().HasData(
+            new User { Id = 1, Username = "admin", Password = "admin123" }
+        );
+    }
 }
